@@ -87,7 +87,13 @@ sys_read(void)
 int
 sys_getreadcount(void)
 {
-  return readcount;
+    int reset;
+    if(argint(0, &reset) < 0)
+        return -1;
+    int count = readcount;
+    if(reset == 1)
+        readcount = 0;
+    return count;
 }
 
 int
