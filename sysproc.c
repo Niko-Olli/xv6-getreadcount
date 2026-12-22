@@ -91,15 +91,3 @@ sys_uptime(void)
 }
 
 extern int readcount;
-
-int
-sys_getreadcount(void)
-{
-    int reset;
-    if(argint(0, &reset) < 0)
-        return -1;
-    int count = readcount;
-    if(reset == 1)
-        readcount = 0;
-    return count;
-}
